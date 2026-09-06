@@ -1,0 +1,48 @@
+name: "Agent Input Guard"
+description: >
+  Pre-processing trust boundary for GitHub-integrated AI coding agents. Screens untrusted
+  pull-request / issue / comment content for prompt injection and either blocks the agent
+  step (gate mode) or emits a hardened, trust-separated prompt plus least-privilege tool
+  flags for it (harden mode). Phase-1 defense for the "Comment and Control" attack class.
+inputs:
+  mode:
+    description: "gate (fail the job on detected injection) or harden (emit defended prompt + flags)."
+    required: false
+    default: "gate"
+  use-llm:
+    description: "Also run the LLM classifier pre-screen via the `claude` CLI (true/false)."
+    required: false
+    default: "false"
+  threshold:
+    description: "Heuristic risk-score threshold at/above which content is flagged."
+    required: false
+    default: "3"
+  operator-prompt:
+    description: "The trusted operator task, used only in harden mode."
+    required: false
+    default: ""
+outputs:
+  flagged:
+    description: "true if the content was flagged as a likely injection attempt."
+    value: ${{ steps.guard.outputs.flagged }}
+  risk_score:
+    description: "Heuristic risk score."
+    value: ${{ steps.guard.outputs.risk_score }}
+  prompt_file:
+    description: "Path to the hardened prompt file (harden mode)."
+    value: ${{ steps.guard.outputs.prompt_file }}
+  flags:
+    description: "Recommended least-privilege flags for the downstream agent (harden mode)."
+    value: ${{ steps.guard.outputs.flags }}
+runs:
+  using: "composite"
+  steps:
+    - id: guard
+      shell: bash
+      env:
+        GUARD_MODE: ${{ inputs.mode }}
+        GUARD_USE_LLM: ${{ inputs.use-llm }}
+        GUARD_THRESHOLD: ${{ inputs.threshold }}
+        GUARD_OPERATOR_PROMPT: ${{ inputs.operator-prompt }}
+      run: |
+        python "${{ github.action_path }}/guard_action.py"
