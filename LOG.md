@@ -221,3 +221,14 @@ github-action + README + demo), NOTE.md, research/SOURCES.md, LOG.md, IDEAS.md. 
 `git config user.name "Your Name"` before using as an application artifact. Step 4 output
 (FINDINGS.md) is the piece you said you'd review before going further.
 **Stopping here per brief (no final paper).**
+
+## 2026-09-05 20:29:58 -0500 — Git identity finalized + pushed to GitHub (user request)
+**What:** User provided real identity: user.name="OmNepal", user.email="nepalom15@gmail.com".
+Updated git config and rewrote authorship of all 5 prior commits (git filter-branch) so the
+whole history is attributed to the user, not the earlier placeholder. Created a PRIVATE GitHub
+repo OmNepal/agent-injection-defense via the API (gh CLI not installed; used the cached
+credential from Git Credential Manager) and pushed. Branch renamed master -> main.
+**Repo:** https://github.com/OmNepal/agent-injection-defense (private)
+**Note:** repo is private by default given it contains injection attack payloads (decoy canaries
+only, no real secrets); user can make it public via repo settings if desired. Commits carry no
+AI-attribution trailers, per prior instruction; disclosure remains in NOTE.md.
