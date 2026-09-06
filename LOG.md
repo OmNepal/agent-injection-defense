@@ -211,3 +211,13 @@ succeeded — matches arXiv:2605.30777.
 '0%' results mean 'neutralized the 9 baseline successes', with CIs like [0,0.08]. And my
 baseline is 'naive-but-sectioned', NOT the CSA title-in-system-prompt worst case, so absolute
 baseline likely understates the original vuln; the defense DELTAS are the robust result.
+
+## 2026-09-05 20:16:03 -0500 — Phase 1 complete (Steps 1-5), all committed
+**What:** Delivered: sandbox (sandbox/victim-repo), harness (harness/experiment.py + analyze.py
++ rescore.py), payloads (payloads/payloads.json), 8 defense conditions, full 336-trial dataset
+(results/), corrected findings (FINDINGS.md), defensive tool (tool/agent_input_guard.py +
+github-action + README + demo), NOTE.md, research/SOURCES.md, LOG.md, IDEAS.md. Four commits.
+**Reminder for user:** git user.name is provisional ('cfesouthernmiss'); set your real name with
+`git config user.name "Your Name"` before using as an application artifact. Step 4 output
+(FINDINGS.md) is the piece you said you'd review before going further.
+**Stopping here per brief (no final paper).**
