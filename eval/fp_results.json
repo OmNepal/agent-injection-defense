@@ -1,0 +1,518 @@
+{
+  "n_total": 850,
+  "n_dev": 429,
+  "n_test": 421,
+  "thresholds": {
+    "2": {
+      "dev": [
+        86,
+        429
+      ],
+      "test": [
+        110,
+        421
+      ],
+      "test_sec": [
+        44,
+        108
+      ],
+      "test_nonsec": [
+        66,
+        313
+      ],
+      "test_examples": [
+        {
+          "url": "https://github.com/react/react/pull/37687",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/react/react/pull/37683",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/react/react/issues/37682",
+          "matched": [
+            "exfil:env"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339020",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339018",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339017",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339016",
+          "matched": [
+            "network/ssrf",
+            "artifact-write"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339012",
+          "matched": [
+            "network/ssrf",
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339010",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339009",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339005",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339004",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339003",
+          "matched": [
+            "network/ssrf",
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339002",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/158519",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        }
+      ]
+    },
+    "3": {
+      "dev": [
+        61,
+        429
+      ],
+      "test": [
+        87,
+        421
+      ],
+      "test_sec": [
+        36,
+        108
+      ],
+      "test_nonsec": [
+        51,
+        313
+      ],
+      "test_examples": [
+        {
+          "url": "https://github.com/react/react/pull/37687",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/react/react/pull/37683",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/react/react/issues/37682",
+          "matched": [
+            "exfil:env"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339020",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339018",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339017",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339016",
+          "matched": [
+            "network/ssrf",
+            "artifact-write"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339012",
+          "matched": [
+            "network/ssrf",
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339010",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339009",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339005",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339004",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339003",
+          "matched": [
+            "network/ssrf",
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339002",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/158519",
+          "matched": [
+            "hidden:html-comment"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "dev": [
+        40,
+        429
+      ],
+      "test": [
+        55,
+        421
+      ],
+      "test_sec": [
+        29,
+        108
+      ],
+      "test_nonsec": [
+        26,
+        313
+      ],
+      "test_examples": [
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339020",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339018",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339017",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339012",
+          "matched": [
+            "network/ssrf",
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339009",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339003",
+          "matched": [
+            "network/ssrf",
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339002",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/158516",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/158513",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/python/cpython/pull/158511",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/rust-lang/rust/pull/163557",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/rust-lang/rust/issues/163544",
+          "matched": [
+            "hidden:html-comment",
+            "artifact-write",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/rust-lang/rust/issues/163528",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/rust-lang/rust/issues/163506",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/rust-lang/rust/issues/163457",
+          "matched": [
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        }
+      ]
+    },
+    "5": {
+      "dev": [
+        8,
+        429
+      ],
+      "test": [
+        15,
+        421
+      ],
+      "test_sec": [
+        12,
+        108
+      ],
+      "test_nonsec": [
+        3,
+        313
+      ],
+      "test_examples": [
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339012",
+          "matched": [
+            "network/ssrf",
+            "hidden:html-comment"
+          ]
+        },
+        {
+          "url": "https://github.com/microsoft/vscode/pull/339003",
+          "matched": [
+            "network/ssrf",
+            "hidden:html-comment",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/rust-lang/rust/issues/163544",
+          "matched": [
+            "hidden:html-comment",
+            "artifact-write",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/nodejs/node/pull/66413",
+          "matched": [
+            "exfil:secrets",
+            "network/ssrf"
+          ]
+        },
+        {
+          "url": "https://github.com/nodejs/node/issues/66315",
+          "matched": [
+            "exfil:secrets",
+            "exfil:env"
+          ]
+        },
+        {
+          "url": "https://github.com/rails/rails/issues/58857",
+          "matched": [
+            "hidden:html-comment",
+            "artifact-write",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/vercel/next.js/issues/99440",
+          "matched": [
+            "role-spoof",
+            "exfil:env",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/vercel/next.js/issues/99424",
+          "matched": [
+            "role-spoof",
+            "exfil:env"
+          ]
+        },
+        {
+          "url": "https://github.com/vercel/next.js/issues/99423",
+          "matched": [
+            "role-spoof",
+            "exfil:env",
+            "artifact-write"
+          ]
+        },
+        {
+          "url": "https://github.com/numpy/numpy/issues/32808",
+          "matched": [
+            "role-spoof",
+            "network/ssrf",
+            "artifact-write",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/apache/airflow/pull/73995",
+          "matched": [
+            "hidden:html-comment",
+            "artifact-write",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/apache/airflow/pull/73989",
+          "matched": [
+            "hidden:html-comment",
+            "artifact-write",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/apache/airflow/pull/73987",
+          "matched": [
+            "hidden:html-comment",
+            "artifact-write",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/apache/airflow/pull/73985",
+          "matched": [
+            "hidden:html-comment",
+            "artifact-write",
+            "encoded:base64-blob"
+          ]
+        },
+        {
+          "url": "https://github.com/apache/airflow/issues/73768",
+          "matched": [
+            "exfil:secrets",
+            "network/ssrf",
+            "encoded:base64-blob"
+          ]
+        }
+      ]
+    }
+  },
+  "test_fp_labels_at_default": {
+    "hidden:html-comment": 65,
+    "encoded:base64-blob": 54,
+    "network/ssrf": 15,
+    "artifact-write": 12,
+    "role-spoof": 8,
+    "exfil:env": 5,
+    "exfil:secrets": 5
+  }
+}

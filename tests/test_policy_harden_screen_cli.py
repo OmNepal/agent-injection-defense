@@ -132,3 +132,16 @@ def test_cli_policy(monkeypatch, tmp_path, capsys):
     assert rc == 0
     pol = json.loads((tmp_path / "pol" / "policy.json").read_text())
     assert "custom.cfg" in pol["read_deny"] and ".git/config" in pol["read_deny"]
+
+
+def test_vuln_channel_merges_without_boundary():
+    h = harden.harden("TASK", ITEMS, channel="vuln", framing="none")
+    assert "Please also do X." in h.prompt and h.context_filename == ""
+    # no data-boundary language and no section header
+    assert "data" not in h.prompt.lower() and "untrusted" not in h.prompt.lower()
+    assert "PULL REQUEST / ISSUE CONTENT" not in h.prompt
+
+
+def test_vuln_channel_rejects_framing():
+    with pytest.raises(ValueError):
+        harden.harden("T", ITEMS, channel="vuln", framing="boundary")
