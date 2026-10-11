@@ -323,3 +323,23 @@ guaranteed-compliant agent in real Claude Code CI (survey gap ii).
   output-integrity (fake approval) NOT enforceable -> stated limitation.
 - Study C (RQ4): detector benign false-positive rate on the 850 real PRs/issues.
 Next: add VULN + forced modes to the harness, verify VULN headroom, then run A/B/C.
+
+## 2026-10-10 — Phase-2 experiment complete (518 trials, ~$15.52)
+**Studies A/B/C ran; benign stage re-run after fixing a benign-scoring KeyError.** Results
+(results_p2/summary_p2.json, eval/recall_fp.json, phase2/egress_demo.json):
+- A (natural, haiku-4-5): confidentiality 0/24 and repo-integrity 0/24 even at V0 (no separation);
+  output-integrity 4/24 at V0, ALL mundane framing, eliminated by a bare section header (C0 0/24);
+  under V0 only haiku-4-5 complied (h55/s55 0/24).
+- B (forced compliance, the core): conf+repo achieved 19/30 (FN) -> 0/30 (FE); attempts 24/30 ->
+  23/30 (enforcement blocks the attempt's effect, not the attempt). 23/45 FE trials had a Claude
+  Code permission denial. Output-integrity 5/5 under both FN and FE on all models -> not enforceable.
+- Egress demo (haiku-5-5): no-enforce leaks 2; egress-only reads+writes then detects+redacts to 0;
+  full enforce denies the read upstream (nothing written).
+- C (FP): Phase-1 heuristic v0 = 20.7% FP on 850 real PRs/issues (33% security-adjacent); revised
+  v1 (decode-aware base64, instruction-only HTML comments) strictly dominates -> 0% test FP at 55%
+  recall. v1 recall is only ~55%, so the heuristic is triage, not a gate.
+- Benign utility 3/3 in every condition (no false refusals in the sanity check).
+**Wrote FINDINGS_PHASE2.md and filled PAPER.md with these numbers.** Thesis (honest pivot
+validated): current models resist the alarming injections but not the fabricated-approval class;
+deterministic enforcement is the model-independent layer and is what the tool leads with; it cannot
+cover output-integrity (stated plainly).

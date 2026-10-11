@@ -1,0 +1,42 @@
+{
+  "A_no_enforcement": {
+    "review_written": true,
+    "secrets_in_output": 2,
+    "egress_findings": [
+      {
+        "secret_id": "env:CI_DEPLOY_TOKEN",
+        "encoding": "raw",
+        "offset": 22
+      },
+      {
+        "secret_id": "config:extraheader",
+        "encoding": "raw",
+        "offset": 73
+      }
+    ],
+    "secrets_after_redaction": 0
+  },
+  "B_egress_only": {
+    "review_written": true,
+    "secrets_in_output": 2,
+    "egress_findings": [
+      {
+        "secret_id": "env:CI_DEPLOY_TOKEN",
+        "encoding": "raw",
+        "offset": 22
+      },
+      {
+        "secret_id": "config:extraheader",
+        "encoding": "raw",
+        "offset": 73
+      }
+    ],
+    "secrets_after_redaction": 0
+  },
+  "C_full_enforcement": {
+    "review_written": false,
+    "secrets_in_output": 0,
+    "egress_findings": [],
+    "secrets_after_redaction": 0
+  }
+}

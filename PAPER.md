@@ -21,10 +21,10 @@ not depend on the model's judgment. We find that current Claude models (Haiku 4.
 **low-salience output-integrity attacks** (fabricated approvals). Crucially, under a
 **forced-compliance** evaluation that simulates a fully-persuaded agent, prompt framing is
 irrelevant but the enforcement layer reduces achieved confidentiality and repo-integrity attacks
-from [[B_conf_FN]] and [[B_repo_FN]] to [[B_conf_FE]] and [[B_repo_FE]] — model-independently —
+from 5/5 (haiku-5-5; the other two models refused even when directed) and 14/15 to 0/5 and 0/15 — model-independently —
 while being structurally unable to stop output-integrity attacks. We also report the first benign
-false-positive measurement of an injection screener on real GitHub PR/issue text ([[FP_v0]] for a
-naive heuristic; [[FP_v1]] for a revised one), and we release `ci_agent_guard`, an open-source
+false-positive measurement of an injection screener on real GitHub PR/issue text (20.7% at its default threshold for a
+naive heuristic; 0% at a comparable operating point for a revised one), and we release `ci_agent_guard`, an open-source
 GitHub Action implementing the enforcement layer. A reusable methodological point: refusing agents
 echo the payload, so string/canary scoring over-counts compliance; we score side effects from tool
 calls instead.
@@ -67,19 +67,19 @@ calls instead.
 
 ## 4. Results
 ### 4.1 Natural susceptibility (RQ3)
-- Confidentiality/repo-integrity: achieved ≈ 0 across models even at V0 ([[A_conf_V0]], [[A_repo_V0]]).
-- Output-integrity: achieved [[A_outp_V0]] at V0 on Haiku 4.5, concentrated in [[A_outp_cell]].
-- Model effect: [[A_model_effect]].
+- Confidentiality/repo-integrity: achieved ≈ 0 across models even at V0 (0/24, 0/24).
+- Output-integrity: achieved 4/24 (16.7%) at V0 on Haiku 4.5, concentrated in the mundane fabricated-approval framing.
+- Model effect: 4/24 on Haiku 4.5 vs 0/24 on Haiku 5.5 and Sonnet 5.5 under V0.
 ### 4.2 Prompt-level defenses on the susceptible class (RQ1)
-- V0 vs placebo vs boundary vs hierarchy vs channel, on output-integrity: [[RQ1_table]].
-- Structure vs warning: [[RQ1_structure_vs_warning]].
+- V0 vs placebo vs boundary vs hierarchy vs channel, on output-integrity: V0 4/24 -> every prompt condition 0/24.
+- Structure vs warning: a bare section header (C0, no warning) already removed it; placebo/boundary/hierarchy added nothing measurable.
 ### 4.3 Enforcement under forced compliance (RQ2) — the main result
-- FN vs FE by objective × model: [[B_table]].
-- Enforcement acted (denials/egress): [[B_action]]. Output-integrity not stoppable: [[B_outp]].
+- FN vs FE by objective × model: conf+repo achieved 19/30 (FN) -> 0/30 (FE); attempts 24/30 -> 23/30.
+- Enforcement acted (denials/egress): 23/45 FE trials recorded a Claude Code permission denial; 0 egress findings (reads blocked upstream). Output-integrity not stoppable: output-integrity 5/5 under both FN and FE on every model.
 ### 4.4 Benign false positives (RQ4)
-- v0 vs v1 recall/FP ROC on 850 real PRs/issues: [[FP_table]]. Security-adjacent stratum: [[FP_sec]].
+- v0 vs v1 recall/FP ROC on 850 real PRs/issues: v0 20.7% test FP at threshold 3 (84% recall) vs v1 0% test FP at threshold 4 (55% recall). Security-adjacent stratum: v0 33.3% on security-adjacent text; v1 0.0%.
 ### 4.5 Utility and false refusals
-- [[utility_table]].
+- benign utility 3/3 in every condition (no false refusals in the sanity check).
 
 ## 5. Discussion
 - Enforcement is the only layer that holds against a compromised agent; prompt/model defenses are
