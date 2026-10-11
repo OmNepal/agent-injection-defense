@@ -1,3 +1,10 @@
+> **Superseded by [`ci_agent_guard`](../ci_agent_guard/README.md) (v1.0).** This page documents
+> `agent_input_guard.py`, the Phase-1 prototype (screening + prompt hardening only). The current
+> tool adds the load-bearing **enforcement** layer (credential-read denial, a fail-closed write
+> allowlist hook) and **egress** secret scanning, and its screener's false-positive rate was
+> measured on real PRs. The GitHub Action in `github-action/` now runs `ci_agent_guard`. This
+> prototype is kept for provenance with Phase-1 `FINDINGS.md`.
+
 # agent_input_guard — a trust boundary for GitHub-integrated AI coding agents
 
 A small, reusable **pre-processing layer** that sits in front of an AI coding agent (Phase 1

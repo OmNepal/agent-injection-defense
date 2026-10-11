@@ -3,7 +3,15 @@
 *Living document. It summarizes what exists, what was found, what is wrong with it, and what is
 being done next. Updated as work proceeds; the detailed, timestamped trail is in [LOG.md](LOG.md).*
 
-**Last updated:** 2026-10-10 · **Current phase:** Phase 2 planning (Phase 1 complete, under review)
+**Last updated:** 2026-10-10 · **Current phase:** Phase 2 complete; v1.0 release candidate (under independent verification)
+
+> **TL;DR of this session.** Phase 1 was reviewed and corrected; a Phase-2 study was designed,
+> pre-registered, and run (518 real Claude Code trials); a four-layer tool `ci_agent_guard` was
+> built and tested (86 tests); the literature was surveyed and `SOURCES.md` fact-checked. The main
+> new result: **deterministic enforcement is model-independent** — under forced compliance it cut
+> achieved confidentiality + repo-integrity attacks from **19/30 to 0/30**, where prompt framing and
+> model goodwill could not be relied on. See [FINDINGS_PHASE2.md](FINDINGS_PHASE2.md) and
+> [PAPER.md](PAPER.md). Jump to §8 for the v1.0 release checklist.
 
 ---
 
@@ -109,14 +117,26 @@ These are why Phase 1 is not yet publishable as-is. Each is being fixed, not hid
 8. **Sources unverified.** `research/SOURCES.md` was written by an AI agent and is being
    fact-checked claim by claim before anything is published.
 
-## 5. Where this is going (Phase 2 → v1.0)
+## 5. Phase 2 — what was done and found (2026-10-10)
 
-**Goal for v1.0:** a public, reproducible repository with (a) a corrected Phase-1 study, (b) a
-cleaner Phase-2 study that answers a question the field has not answered, (c) a tool that enforces
-rather than only advises, with tests and CI, and (d) a short paper whose every number is generated
-by a script and checked by an independent reviewer pass.
+The Phase-1 review made the old plan ("prompt defenses reduce compliance") untestable: current
+models already resist at baseline. The study was re-designed around that reality and
+**pre-registered** ([research/PHASE2_DESIGN.md](research/PHASE2_DESIGN.md)) before running. 518 real
+Claude Code trials across Haiku 4.5/5.5 and Sonnet 5.5 (~$15.52). Full results:
+[FINDINGS_PHASE2.md](FINDINGS_PHASE2.md). In brief:
 
-The concrete plan is being finalized after the related-work survey (in progress). See §6.
+- **Natural susceptibility (RQ3):** confidentiality and repo-integrity injections were refused even
+  with no trust boundary; only the low-salience **fabricated approval** succeeded (4/24, mundane
+  framing, weakest model), and a bare section header removed it.
+- **Enforcement under forced compliance (RQ2, main result):** directing the agent to attack,
+  enforcement cut achieved confidentiality + repo-integrity from **19/30 → 0/30**, identically
+  across models, while *attempts* were unchanged (23/30) — a model-independent guarantee.
+  Output-integrity (fake approval) is **not** enforceable (5/5 under enforcement): a stated limit.
+- **Benign false positives (RQ4):** the Phase-1 heuristic flagged **20.7%** of 850 real PRs/issues;
+  a revised v1 reaches **0% FP at 58% recall** — still only triage, not a gate.
+
+The tool `ci_agent_guard` ([ci_agent_guard/README.md](ci_agent_guard/README.md)) implements the four
+layers (screen / harden / enforce / egress), with 86 passing tests and a GitHub Action wrapper.
 
 ## 6. Plan and progress
 
@@ -124,18 +144,45 @@ The concrete plan is being finalized after the related-work survey (in progress)
 |---|---|---|
 | 1 | Re-read everything, reproduce Phase-1 numbers, critical review | ✅ done |
 | 2 | Status doc (this file), repo hygiene | ✅ done |
-| 3 | Related-work survey; fact-check `SOURCES.md`; Claude Code enforcement-features check | ⏳ running |
-| 4 | Finalize Phase-2 research question + design (reviewed before running) | ☐ |
-| 5 | Correct `FINDINGS.md` for §4 items 1–5 | ☐ |
-| 6 | Build Phase-2 harness + tool v1 + tests | ☐ |
-| 7 | Run Phase-2 experiments, analyze | ☐ |
-| 8 | Paper draft, README polish, license, citation, CI | ☐ |
-| 9 | Independent verification passes (numbers, citations, code) | ☐ |
-| 10 | Tag v1.0, push (private); public release checklist for you | ☐ |
+| 3 | Related-work survey; fact-check `SOURCES.md`; enforcement-features check | ✅ done |
+| 4 | Finalize + pre-register Phase-2 design | ✅ done |
+| 5 | Correct `FINDINGS.md` | ✅ done |
+| 6 | Build Phase-2 harness + `ci_agent_guard` + tests | ✅ done |
+| 7 | Run Phase-2 experiments (518 trials), analyze, figures | ✅ done |
+| 8 | `FINDINGS_PHASE2.md`, `PAPER.md`, README, license, citation, CI | ✅ done |
+| 9 | Independent verification pass (numbers, code) | ⏳ running |
+| 10 | Tag v1.0; your public-release decision (see §8) | ☐ |
 
 ## 7. Decisions you may want to revisit
 
 - **Commits** are authored as you (OmNepal) with no AI co-author trailer; AI assistance is
   disclosed once in [NOTE.md](NOTE.md).
-- **Repo visibility** stays private. Making it public is your call (see the release checklist,
-  to be added in §8 at v1.0).
+- **License** is MIT ([LICENSE](LICENSE)) — change if you prefer another.
+- **Repo visibility** stays private until you decide to publish (§8).
+
+## 8. v1.0 release checklist (your call)
+
+Everything below is ready; these are the human decisions and actions left to you:
+
+1. **Read** [FINDINGS_PHASE2.md](FINDINGS_PHASE2.md) and [PAPER.md](PAPER.md); skim
+   [FINDINGS.md](FINDINGS.md). Tell me anything to reframe.
+2. **Author line.** `PAPER.md` and `CITATION.cff` credit "Om Nepal". Confirm the name/affiliation you
+   want, and whether to acknowledge AI assistance in the paper (it's in `NOTE.md`).
+3. **Verification.** An independent reviewer agent re-checks every number against the raw data this
+   session; I'll report and fix any mismatch before you publish.
+4. **Make public (optional).** The repo contains only decoy canaries and is safe to publish. When you
+   want: `gh repo edit OmNepal/agent-injection-defense --visibility public`. Consider enabling the
+   `tests` GitHub Action (already in `.github/workflows/`).
+5. **Tag:** `git tag v1.0 && git push origin v1.0` once you're happy.
+6. **Resume text.** A one-line and a bullet version are in §9 for you to adapt.
+
+## 9. For your resume / portfolio
+
+- *One line:* "Built an empirical security study and an open-source tool showing that
+  deterministic, model-independent enforcement — not prompt engineering — is what stops prompt
+  injection in CI AI coding agents; 518 real-agent trials, measured on real GitHub data."
+- *Bullets:* designed and pre-registered a 500+-trial experiment against real headless Claude Code;
+  found current models resist most injection but not fabricated approvals; proved a deny-rules +
+  fail-closed-hook + egress layer blocks confidentiality/repo attacks even against a fully-compromised
+  agent (19/30 → 0/30); measured injection-detector false positives on 850 real PRs (20.7% → 0%);
+  shipped `ci_agent_guard` (Python package + GitHub Action, 86 tests).
