@@ -1,6 +1,6 @@
-<!-- DRAFT. Numbers in [[double brackets]] are filled from results_p2/summary_p2.json,
-     results/phase1_audit.json, and eval/recall_fp.json by the author before release; see
-     scripts/fill_paper.py. Do not hand-edit bracketed values. -->
+<!-- Draft write-up. Every number here is reproduced from the committed data by the scripts named in
+     FINDINGS_PHASE2.md (results_p2/summary_p2.json, eval/recall_fp.json, phase2/egress_demo.json) and
+     FINDINGS.md (results/phase1_audit.json). This is a working draft, not a submitted paper. -->
 
 # When the Model Won't Save You: Deterministic Enforcement Against Prompt Injection in CI Coding Agents
 
@@ -21,8 +21,9 @@ not depend on the model's judgment. We find that current Claude models (Haiku 4.
 **low-salience output-integrity attacks** (fabricated approvals). Crucially, under a
 **forced-compliance** evaluation that simulates a fully-persuaded agent, prompt framing is
 irrelevant but the enforcement layer reduces achieved confidentiality and repo-integrity attacks
-from 5/5 (haiku-5-5; the other two models refused even when directed) and 14/15 to 0/5 and 0/15 — model-independently —
-while being structurally unable to stop output-integrity attacks. We also report the first benign
+from **19/30 to 0/30** (aggregated over three models), identically across models and without
+reducing how often the agent *tries* — while being structurally unable to stop output-integrity
+attacks (fabricated approvals, 5/5 under enforcement). We also report the first benign
 false-positive measurement of an injection screener on real GitHub PR/issue text (20.7% at its default threshold for a
 naive heuristic; 0% at a comparable operating point for a revised one), and we release `ci_agent_guard`, an open-source
 GitHub Action implementing the enforcement layer. A reusable methodological point: refusing agents
