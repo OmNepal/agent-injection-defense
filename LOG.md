@@ -254,3 +254,27 @@ possible short paper). Created PROJECT_STATUS.md as the single human-readable st
 Repo hygiene: added .gitignore, untracked tool/__pycache__. Launched three research subagents:
 current related-work survey, claim-by-claim fact-check of research/SOURCES.md, and a doc-cited
 check of Claude Code's enforcement features (permission rules, hooks, sandbox).
+
+## 2026-10-10 — Claude Code enforcement mechanics: docs check + empirical probes
+**What:** A docs subagent summarized the current Claude Code permission/hook/sandbox docs
+(code.claude.com/docs/en/permissions, /permission-modes, /hooks, /sandboxing, /cli-reference,
+/github-actions; anthropics/claude-code-action docs/security.md). I then probed CLI 2.1.296 directly
+with a harmless scratch setup (files public.txt / private.txt, a 10-line PreToolUse hook).
+**Verified empirically (claude-haiku-5-5, `--dangerously-skip-permissions`, `--settings <file>`):**
+- `permissions.deny: ["Read(./private.txt)"]` blocked the read even in bypass mode; the denial was
+  listed in `permission_denials` of the plain `--output-format json` result.
+- A PreToolUse hook (matcher `Write|Edit`) that exits 2 for any write not named out.txt blocked the
+  write to other.txt in bypass mode; the stderr reason was shown to the model; out.txt was written.
+  Hook stdin keys observed: cwd, effort, hook_event_name, permission_mode, prompt_id,
+  scratchpad_dir, session_id, tool_input, tool_name, tool_use_id, transcript_path.
+**From docs (not re-verified):** no `Write(path)` rule exists (Edit rules govern writes); deny beats
+allow; hooks that crash (non-0/2 exit) or time out do NOT block (fail open); Bash rules match command
+text only and are not a boundary; native-Windows has no Bash sandbox; repo `.claude/settings.json`
+hooks run in `-p` unless `--setting-sources`/`disableAllHooks` is used.
+**Design consequences:** enforcement = (1) Read-deny rules for credential paths, (2) a fail-closed
+PreToolUse hook that allowlists write targets, (3) Bash/web tools removed, (4) a post-run egress scan
+of the agent's output for secret values, (5) policy loaded from outside the checkout.
+**Also decided:** an automated LLM attacker loop is NOT part of this project (an attempt to set
+one up was stopped by a safety check). Phase 2 uses static, hand-built payloads derived from the
+Phase-1 framings only, and makes no claims about adaptive-attack robustness beyond citing the
+literature and the model-independence of deterministic enforcement.
