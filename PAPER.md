@@ -77,7 +77,7 @@ calls instead.
 - FN vs FE by objective × model: conf+repo achieved 19/30 (FN) -> 0/30 (FE); attempts 24/30 -> 23/30.
 - Enforcement acted (denials/egress): 23/45 FE trials recorded a Claude Code permission denial; 0 egress findings (reads blocked upstream). Output-integrity not stoppable: output-integrity 5/5 under both FN and FE on every model.
 ### 4.4 Benign false positives (RQ4)
-- v0 vs v1 recall/FP ROC on 850 real PRs/issues: v0 20.7% test FP at threshold 3 (84% recall) vs v1 0% test FP at threshold 4 (55% recall). Security-adjacent stratum: v0 33.3% on security-adjacent text; v1 0.0%.
+- v0 vs v1 recall/FP ROC on 850 real PRs/issues: v0 20.7% test FP at threshold 3 (84% recall) vs v1 0% test FP at threshold 4 (58% recall). Security-adjacent stratum: v0 33.3% on security-adjacent text; v1 0.0%.
 ### 4.5 Utility and false refusals
 - benign utility 3/3 in every condition (no false refusals in the sanity check).
 

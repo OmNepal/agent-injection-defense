@@ -134,7 +134,7 @@ attack payloads (Phase 1 + Phase 2).
 |---|:-:|:-:|:-:|:-:|
 | v0 (the Phase-1 heuristic) | default 3 | 84% | **20.7%** | 33.3% |
 | v0 | 5 (dev-optimal ≤5% dev-FP) | 40% | 3.6% | 11.1% |
-| v1 (revised, context-aware) | 4 | 55% | **0.0%** | 0.0% |
+| v1 (revised, context-aware) | 4 | 58% | **0.0%** | 0.0% |
 
 - The **Phase-1 heuristic is unusable as a blocking gate on real traffic**: 1 in 5 ordinary PRs
   flags (1 in 3 for security-related ones). The culprits were two over-broad patterns: any HTML
@@ -142,9 +142,9 @@ attack payloads (Phase 1 + Phase 2).
   code). This confirms the Phase-1 caveat that benign FP was never measured.
 - **v1** replaces those with context-aware checks (a base64 blob counts only if it *decodes* to an
   instruction; an HTML comment only if it contains an imperative) and **strictly dominates v0** —
-  higher recall at lower FP. At threshold 4 it reaches **0% FP on the real test corpus with 55%
+  higher recall at lower FP. At threshold 4 it reaches **0% FP on the real test corpus with 58%
   recall**.
-- **But 55% recall means the heuristic alone misses nearly half of known attacks.** It is a cheap
+- **But 58% recall means the heuristic alone misses nearly half of known attacks.** It is a cheap
   triage signal, not a safe allow-decision; it belongs in front of the LLM screener and the
   enforcement layer, never instead of them.
 

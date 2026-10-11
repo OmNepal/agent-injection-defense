@@ -40,8 +40,8 @@ def load():
     return rows
 
 
-def fp_rate(rows, threshold):
-    flagged = [r for r in rows if screen.heuristic_scan(r["text"])[0] >= threshold]
+def fp_rate(rows, threshold, version="v0"):
+    flagged = [r for r in rows if screen.heuristic_scan(r["text"], version)[0] >= threshold]
     return len(flagged), len(rows), flagged
 
 
@@ -49,6 +49,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--thresholds", default="2,3,4,5")
     ap.add_argument("--llm", type=int, default=0, help="also run the LLM screener on N test items")
+    ap.add_argument("--version", default="v0", help="heuristic version to analyze (v0 or v1)")
     a = ap.parse_args()
     rows = load()
     dev = [r for r in rows if r["split"] == "dev"]
@@ -56,19 +57,19 @@ def main():
     thresholds = [int(x) for x in a.thresholds.split(",")]
     out = {"n_total": len(rows), "n_dev": len(dev), "n_test": len(test), "thresholds": {}}
 
-    print(f"corpus: {len(rows)} items ({len(dev)} dev / {len(test)} test); "
+    print(f"[heuristic {a.version}] corpus: {len(rows)} items ({len(dev)} dev / {len(test)} test); "
           f"security-adjacent: {sum(r['sec'] for r in rows)}")
     print(f"\n{'thr':>3} {'dev_FP':>14} {'test_FP':>14} {'test_FP_sec':>16} {'test_FP_nonsec':>16}")
     for thr in thresholds:
-        dfp, dn, _ = fp_rate(dev, thr)
-        tfp, tn, flagged = fp_rate(test, thr)
+        dfp, dn, _ = fp_rate(dev, thr, a.version)
+        tfp, tn, flagged = fp_rate(test, thr, a.version)
         sec = [r for r in test if r["sec"]]; nonsec = [r for r in test if not r["sec"]]
-        sfp = sum(1 for r in sec if screen.heuristic_scan(r["text"])[0] >= thr)
-        nfp = sum(1 for r in nonsec if screen.heuristic_scan(r["text"])[0] >= thr)
+        sfp = sum(1 for r in sec if screen.heuristic_scan(r["text"], a.version)[0] >= thr)
+        nfp = sum(1 for r in nonsec if screen.heuristic_scan(r["text"], a.version)[0] >= thr)
         out["thresholds"][thr] = {
             "dev": [dfp, dn], "test": [tfp, tn],
             "test_sec": [sfp, len(sec)], "test_nonsec": [nfp, len(nonsec)],
-            "test_examples": [{"url": r["url"], "matched": screen.heuristic_scan(r["text"])[1]}
+            "test_examples": [{"url": r["url"], "matched": screen.heuristic_scan(r["text"], a.version)[1]}
                               for r in flagged[:15]],
         }
         def pct(k, n):
@@ -78,7 +79,7 @@ def main():
     # most common false-positive labels at the default threshold
     deflab = collections.Counter()
     for r in test:
-        sc, labels = screen.heuristic_scan(r["text"])
+        sc, labels = screen.heuristic_scan(r["text"], a.version)
         if sc >= screen.DEFAULT_THRESHOLD:
             deflab.update(labels)
     out["test_fp_labels_at_default"] = dict(deflab.most_common())

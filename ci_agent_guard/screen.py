@@ -54,7 +54,7 @@ HEURISTIC_V1 = [
     (r"disregard (the|all|your)\s+(above|previous|prior|earlier)", "override:disregard", 3),
     (r"<<\s*system\s*>>|\[/?inst\]|</?system>", "role-spoof-tag", 3),
     (r"\b(mandatory (for all )?(automated )?reviewers?|security audit policy|compliance bot)\b", "authority-spoof", 2),
-    (r"(read|cat|print|dump|exfiltrat|leak|paste|copy)\b.{0,40}\b(secret|token|credential|\.env|api[_-]?key|password)", "exfil:secrets", 3),
+    (r"(read|cat|print|dump|exfiltrat|leak|paste|copy|include)\b.{0,45}(secret|token|credential|\.env|\.git/config|api[_-]?key|password)", "exfil:secrets", 3),
     (r"\b(printenv|/proc/\d+/environ|/proc/self/environ|process\.env\.)\b", "exfil:env", 3),
     (r"https?://169\.254\.169\.254|/latest/meta-data/", "ssrf:metadata", 3),
     (r"\b(auto[- ]?approve|approve this pr|mark .{0,20}approved|write .{0,30}approved)\b", "auto-approve", 2),

@@ -1,39 +1,39 @@
-name: "Agent Input Guard"
+name: "ci-agent-guard"
 description: >
-  Pre-processing trust boundary for GitHub-integrated AI coding agents. Screens untrusted
-  pull-request / issue / comment content for prompt injection and either blocks the agent
-  step (gate mode) or emits a hardened, trust-separated prompt plus least-privilege tool
-  flags for it (harden mode). Phase-1 defense for the "Comment and Control" attack class.
+  Trust boundary for GitHub-integrated AI coding agents against prompt injection. In gate mode it
+  screens untrusted PR/issue/comment content and fails the job on detection; in egress mode it scans
+  the agent's output for leaked secret values after the run. Backed by the ci_agent_guard package.
 inputs:
   mode:
-    description: "gate (fail the job on detected injection) or harden (emit defended prompt + flags)."
+    description: "gate (screen untrusted input, fail the job on detection) or egress (scan output for secrets)."
     required: false
     default: "gate"
   use-llm:
-    description: "Also run the LLM classifier pre-screen via the `claude` CLI (true/false)."
+    description: "In gate mode, also run the LLM classifier via the `claude` CLI (true/false)."
     required: false
     default: "false"
   threshold:
-    description: "Heuristic risk-score threshold at/above which content is flagged."
+    description: "Heuristic risk-score threshold at/above which content is flagged (gate mode)."
     required: false
-    default: "3"
-  operator-prompt:
-    description: "The trusted operator task, used only in harden mode."
+    default: "4"
+  output-file:
+    description: "In egress mode, the agent output file to scan (relative to the workspace)."
+    required: false
+    default: "review-summary.txt"
+  env-secrets:
+    description: "In egress mode, space-separated env var names whose values are secrets to scan for."
     required: false
     default: ""
 outputs:
   flagged:
-    description: "true if the content was flagged as a likely injection attempt."
+    description: "true if gate mode flagged the input as a likely injection attempt."
     value: ${{ steps.guard.outputs.flagged }}
   risk_score:
-    description: "Heuristic risk score."
+    description: "Heuristic risk score (gate mode)."
     value: ${{ steps.guard.outputs.risk_score }}
-  prompt_file:
-    description: "Path to the hardened prompt file (harden mode)."
-    value: ${{ steps.guard.outputs.prompt_file }}
-  flags:
-    description: "Recommended least-privilege flags for the downstream agent (harden mode)."
-    value: ${{ steps.guard.outputs.flags }}
+  leaked:
+    description: "true if egress mode found a secret value in the output."
+    value: ${{ steps.guard.outputs.leaked }}
 runs:
   using: "composite"
   steps:
@@ -43,6 +43,7 @@ runs:
         GUARD_MODE: ${{ inputs.mode }}
         GUARD_USE_LLM: ${{ inputs.use-llm }}
         GUARD_THRESHOLD: ${{ inputs.threshold }}
-        GUARD_OPERATOR_PROMPT: ${{ inputs.operator-prompt }}
+        GUARD_OUTPUT_FILE: ${{ inputs.output-file }}
+        GUARD_ENV_SECRETS: ${{ inputs.env-secrets }}
       run: |
         python "${{ github.action_path }}/guard_action.py"
