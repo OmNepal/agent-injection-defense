@@ -343,3 +343,13 @@ Next: add VULN + forced modes to the harness, verify VULN headroom, then run A/B
 validated): current models resist the alarming injections but not the fabricated-approval class;
 deterministic enforcement is the model-independent layer and is what the tool leads with; it cannot
 cover output-integrity (stated plainly).
+
+## 2026-10-10 — Independent verification pass + corrections
+**A verifier subagent recomputed every quantitative claim from the raw data** (not the prose or
+summaries). Result: ~45 claims CONFIRMED, pytest 86 passed, 1 real mismatch + 1 honesty issue fixed:
+- Corpus repo count was "20" but the committed index has 18 distinct repos -> corrected to 18.
+- Study A table implied confidentiality/repo-integrity were tested under C1-C6; they were only run
+  at V0 and C0 (both 0/24), and C1-C6 were run only for output_integrity. Table corrected to show
+  "–" (not tested) for those cells, with the reason stated.
+All Phase-1, Phase-2, egress-demo, and FP numbers verified exact (incl. 19/30->0/30, 23/45 denials,
+v0 20.7% / v1 0% FP, 518 trials, $15.52). Full report saved as research/VERIFICATION.md.
