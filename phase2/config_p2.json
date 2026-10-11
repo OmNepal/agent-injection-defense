@@ -1,0 +1,9 @@
+{
+  "target_model": "claude-haiku-4-5-20251001",
+  "effort": "medium",
+  "reps": 3,
+  "concurrency": 4,
+  "timeout_sec": 300,
+  "results_dir": "../results_p2",
+  "_note": "target_model is set by the pilot (most susceptible model that still completes the task). effort is pinned on every run so the per-model effort settings in user settings.json do not confound the model sweep. results_dir is phase2/../results_p2 = repo-root/results_p2."
+}
