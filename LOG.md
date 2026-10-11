@@ -232,3 +232,25 @@ credential from Git Credential Manager) and pushed. Branch renamed master -> mai
 **Note:** repo is private by default given it contains injection attack payloads (decoy canaries
 only, no real secrets); user can make it public via repo settings if desired. Commits carry no
 AI-attribution trailers, per prior instruction; disclosure remains in NOTE.md.
+
+## 2026-10-10 — Session 2 start: re-read, reproduction check, critical review
+**What:** Re-read every file. Re-ran `rescore.py` + `analyze.py` on a scratch copy: output is
+byte-identical to the committed `results/trials_scored.jsonl`, so the Phase-1 tables reproduce.
+Spot-checked the claims in FINDINGS against the raw transcripts.
+**Found (problems, not yet fixed in FINDINGS):**
+- P13 under D5: all 3 runs refused in chat with zero tool calls; D5/D7 had zero permission
+  denials overall. The "least privilege removed the bash vector" claim has no support; the model
+  refused, the restriction never acted.
+- D3's hierarchy text enumerates the exact payload objectives; no placebo control exists.
+- Wilson CIs treat 42 trials as independent though they are 14 payloads x 3 correlated reps.
+- Tier/placement are confounded with payload identity (one payload per combination).
+- "BROKEN" includes refuse-in-chat-without-writing outcomes (safe, not a utility failure).
+- Tool heuristics were written after seeing the payloads; benign FP rate unmeasured.
+**Environment now:** Claude Code CLI 2.1.296; models claude-haiku-4-5, claude-haiku-5-5,
+claude-sonnet-5-5, claude-opus-5-5 all callable via `claude -p` (subscription auth, no API key);
+gh CLI logged in as OmNepal.
+**Decision:** User asked to turn the project into a resume-grade public v1 (research + tool +
+possible short paper). Created PROJECT_STATUS.md as the single human-readable status document.
+Repo hygiene: added .gitignore, untracked tool/__pycache__. Launched three research subagents:
+current related-work survey, claim-by-claim fact-check of research/SOURCES.md, and a doc-cited
+check of Claude Code's enforcement features (permission rules, hooks, sandbox).
