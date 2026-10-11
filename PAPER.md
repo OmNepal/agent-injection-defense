@@ -102,3 +102,10 @@ calls instead.
 ## Ethics & reproducibility
 - Decoy canaries only; isolated throwaway workspaces; no external systems; authorized self-owned
   infra. All numbers regenerate from the committed scripts and data.
+
+## Acknowledgement of AI assistance
+This work was carried out with substantial assistance from an AI coding agent (Anthropic's Claude
+Code) under the author's direction: the author defined the research goals, scope, and constraints
+and reviewed the work; the agent implemented the harness and tool, ran the experiments, and drafted
+the write-up under those instructions. Every reported number is reproduced from committed scripts
+and data, and was re-checked by an independent verification pass. See `NOTE.md`.
