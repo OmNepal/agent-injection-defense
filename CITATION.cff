@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Structural Defenses Against Prompt Injection in GitHub-Integrated AI Coding Agents"
+authors:
+  - family-names: Nepal
+    given-names: Om
+    alias: OmNepal
+date-released: 2026-10-10
+version: "1.0.0"
+url: "https://github.com/OmNepal/agent-injection-defense"
+abstract: >
+  An empirical study and an open-source defensive tool (ci_agent_guard) on prompt injection against
+  GitHub-integrated AI coding agents. The study runs real headless Claude Code on a sandboxed repo
+  with decoy canary secrets, measures natural susceptibility and the effect of prompt-level
+  defenses, and evaluates a model-independent deterministic enforcement layer under forced
+  compliance, plus the benign false-positive rate of injection screeners on real GitHub PR/issue text.
+keywords:
+  - prompt injection
+  - AI coding agents
+  - LLM security
+  - GitHub Actions
+  - CI/CD security

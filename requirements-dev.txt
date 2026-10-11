@@ -1,0 +1,6 @@
+pytest>=7
+# for harness/analyze and phase2/analyze (statistics + figures)
+numpy
+scipy
+pandas
+matplotlib

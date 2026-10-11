@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ci-agent-guard"
+version = "1.0.0"
+description = "A layered trust boundary for GitHub-integrated AI coding agents against prompt injection."
+readme = "ci_agent_guard/README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Om Nepal" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+analysis = ["numpy", "scipy", "pandas", "matplotlib"]
+
+[project.scripts]
+ci-agent-guard = "ci_agent_guard.cli:main"
+
+[tool.setuptools]
+packages = ["ci_agent_guard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
