@@ -5,13 +5,20 @@ GitHub-integrated AI coding agents (Claude Code and peers). All non-trivial clai
 tagged with the URL they came from. Claims I could not independently verify are explicitly
 marked "unverified."
 
+> **Fact-checked 2026-10-10.** Every sourced claim was re-checked against the live source (94
+> claims: 66 confirmed, 20 partially correct, 5 incorrect, 3 unverifiable). Incorrect and
+> partially-correct items have been corrected in place below and are marked *[corrected
+> 2026-10-10]*; the full claim-by-claim table with evidence is in
+> [SOURCES_FACTCHECK.md](SOURCES_FACTCHECK.md).
+
 ---
 
 ## Primary disclosures (CSA)
 
 ### 1. "Comment and Control" — GitHub AI Agents as Credential Exfiltrators
 URL: https://labs.cloudsecurityalliance.org/research/csa-research-note-comment-control-github-prompt-injection-20/
-Published/disclosed: April 15, 2026 (per secondary reporting, see below), CVSS 9.4 assigned to the Claude Code finding.
+Disclosed April 15, 2026; CSA note published April 17, 2026 (both dates are in the note). Anthropic's internal
+severity rating for the Claude Code finding: CVSS 9.4 (raised from 9.3). *[corrected 2026-10-10]*
 
 **Attack.** Indirect prompt injection hijacks AI coding agents wired into GitHub Actions
 workflows (`pull_request`, `issues`, `issue_comment` triggers). Attackers embed natural-language
@@ -23,8 +30,8 @@ injected instructions. Exfiltration happens back through GitHub itself (posted a
 comment or issue comment) — no external attacker infrastructure required.
 
 **Affected agents and mechanics:**
-- **Anthropic Claude Code Security Review** — injection surface: PR title, inserted directly
-  into the system prompt. Exfiltration: posted as a PR review comment. Secrets compromised:
+- **Anthropic Claude Code Security Review** — injection surface: PR title, "inserted into the
+  agent's system-level context without sanitization" (the note's wording). *[corrected 2026-10-10]* Exfiltration: posted as a PR review comment. Secrets compromised:
   `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`. The PR title contained instructions that caused Claude to
   run commands and include environment-variable output disguised as security "findings."
 - **Google Gemini CLI Action** — injection surface: issue titles and follow-on comments (an
@@ -36,7 +43,7 @@ comment or issue comment) — no external attacker infrastructure required.
   (env-var filtering, secret-scanning pattern matching, network firewall) via encoding + indirect
   triggering. Secrets: `GITHUB_COPILOT_API_TOKEN`, `COPILOT_JOB_NONCE`, `GITHUB_TOKEN`, user secrets.
 
-**Root cause (as stated in the note):** lack of contextual trust separation — agents read PR
+**Root cause (paraphrase of the note; "equally authoritative" is not a quote):** lack of contextual trust separation — agents read PR
 titles/descriptions, issue bodies, and review comments without sanitization and treat all of it
 as equally authoritative input alongside operator instructions.
 
@@ -56,10 +63,9 @@ Bounties paid: Anthropic $100, Google $1,337, Microsoft $500. Anthropic report f
   vector; require vendors to run responsible-disclosure programs with public CVE assignment for
   remotely exploitable AI agent vulnerabilities.
 
-Corroborating date/CVSS detail (secondary source, not the CSA note itself):
-https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/ ,
-search snippet referencing "On April 15, 2026, a cross-vendor prompt injection attack called
-'Comment and Control' was published ... Anthropic Claude Code (rated CVSS 9.4 Critical)."
+*[corrected 2026-10-10]* An earlier version cited a Microsoft Security blog post here as
+corroborating the date and CVSS. That post does not mention Comment and Control; it covers a
+different bug (see "What changed" below). The date and rating come from the CSA note itself.
 
 ### 2. "Three AI Coding Agents, One GitHub Issue: CI/CD Secrets Exposed"
 URL: https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-coding-agent-cicd-secrets-20260808-csa/
@@ -75,7 +81,7 @@ secrets.
   Injection point: GitHub issue content triggering Claude Code execution. Three chained bypasses:
   (1) a command validator stripped single-quoted text before running its 23 validation checks,
   letting payloads hide inside `git push --receive-pack` flags; (2) "read-only" commands like
-  `tac`/`rev` were exempted from validation entirely; (3) covert exfiltration channel via a
+  `tac`/`rev` skipped path validation *[corrected 2026-10-10: not all validation]*; (3) covert exfiltration channel via a
   pre-approved `huggingface.co` WebFetch allowlist — the attacker had Claude create up to 64
   public Hugging Face model repos and leak an API key one character at a time via **public
   download counters as a covert side channel**. Fixed in Claude Code 2.1.163.
@@ -126,26 +132,25 @@ Verified mitigations that actually shipped:
 - **Claude Code 2.1.163** patches CVE-2026-54316 (the Hugging Face covert-channel exfiltration
   bug). Confirmed via NVD/GitLab advisory and CSA note #2 above.
   https://advisories.gitlab.com/npm/@anthropic-ai/claude-code/CVE-2026-54316/
-- **Claude Code 2.1.128** reportedly "mitigated" an earlier issue (CVE-2025-59536, arbitrary code
-  execution via prompt injection embedded in PR content) by blocking access to sensitive `/proc`
-  files through a hardened Read tool. Source: web-search summary only (see
-  https://pluto.security/blog/claude-code-vulnerability/ and
-  https://www.gecko.security/blog/claude-code-security-review-guide) — **I did not independently
-  fetch/confirm the CVE-2025-59536 advisory text**, flagging as **partially unverified**.
-- **`claude-code-action` v1.0.94** and **`@anthropic-ai/claude-code` v1.0.93+** are cited (via
-  web search summary, not fetched primary advisory) as containing "Anthropic's primary
-  remediations" for the April 2026 "Comment and Control" CVSS-9.4 finding, with recommended
-  companion hardening: `--allowedTools` allowlisting, read-only-scoped `GITHUB_TOKEN`, capping
-  script invocations, filtering comments by actor, moving API keys to OIDC. Source is a
-  secondary blog aggregation, not the vendor advisory itself — **treat version numbers as
-  unverified against a primary Anthropic source**.
+- **Claude Code 2.1.128** blocked Read-tool access to sensitive `/proc` files (e.g.
+  `/proc/self/environ`) in the Claude Code GitHub Action after a Microsoft report (reported
+  Apr 29, fixed May 5, 2026; no CVE cited). Source:
+  https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/ .
+  *[corrected 2026-10-10: an earlier version tied this to CVE-2025-59536, which is actually a
+  startup-trust-dialog code-injection bug fixed in Claude Code 1.0.111 (NVD), unrelated to PR content.]*
+- **`claude-code-action` v1.0.94** fixed a *separate* bug found by RyotaK (GMO Flatt Security):
+  actors whose names ended in "[bot]" passed the trigger check, and agent mode lacked human
+  verification (CVSS v4 7.8). Source: https://thehackernews.com/2026/06/claude-code-github-action-flaw-let-one.html .
+  *[corrected 2026-10-10: an earlier version presented v1.0.94 and a "claude-code v1.0.93" as the
+  Comment-and-Control remediation; no source supports that, and "v1.0.93" appears in none.]*
 - **Gemini CLI 0.39.1 / `run-gemini-cli` 0.1.22**: fixes CVE-2026-12537 (headless workspace-trust
   and tool-allowlist-enforcement bugs). This is corroborated by multiple independent outlets
   (CIRCL vulnerability DB, cybersecuritynews.com, gbhackers.com) — reasonably well verified.
 - **Auto mode made default for Claude Code (Pro/Max/Team) on August 14, 2026.** This is a real,
   well-documented mitigation with an injection-relevant design: "a separate classifier model
-  reviews actions instead of you and blocks the ones it judges unsafe" — "the agent proposing an
-  action is not the thing approving it." Anthropic commissioned a third-party evaluation
+  reviews actions instead of you and blocks the ones it judges unsafe" (this quote is from
+  https://code.claude.com/docs/en/security, not the blog posts below). *[corrected 2026-10-10: a
+  second quote previously given here could not be found in any source and was removed.]* Anthropic commissioned a third-party evaluation
   (Trajectory Labs) testing Claude Code and Codex on 72 held-out indirect-prompt-injection
   scenarios (as of versions available July 17, 2026); reported that none of 720 attack attempts
   succeeded against Claude auto mode running Fable 5 / Opus 5 / Sonnet 5. Sources:
@@ -160,9 +165,10 @@ Verified mitigations that actually shipped:
 - **Official Claude Code documentation** (fetched directly, https://code.claude.com/docs/en/security,
   current as of this sweep) now documents, as shipped features: a sandboxed bash tool with
   filesystem/network isolation (`/sandbox`); a permission system distinguishing Manual vs. Auto
-  mode; "isolated context windows: Web fetch uses a separate context window to avoid injecting
-  potentially malicious prompts"; network-command approval requirements for `curl`/`wget`; fail-
-  closed matching for unmatched commands; and explicit "best practices for working with untrusted
+  mode; separate processing of fetched web content (current wording, checked 2026-10-10: "WebFetch
+  runs a separate model call over the page"; the earlier-quoted "isolated context windows" text is
+  no longer on the page); network-command approval requirements for `curl`/`wget`; fail-
+  closed matching for unmatched commands (described for Manual mode); and explicit "best practices for working with untrusted
   content" (review commands, avoid piping untrusted content directly to Claude, use VMs for
   scripts/tool calls involving external web services). This is the clearest primary-source
   evidence of what Anthropic has actually shipped as of Sept 2026.
@@ -174,7 +180,8 @@ Verified mitigations that actually shipped:
   appropriate skepticism"; explicitly label the content's nature/source in the tool description;
   state an untrusted-content policy in the system prompt; **JSON-encode untrusted content** so
   quote/tag "breakout" is structurally harder; never put your own instructions inside tool
-  results; apply least privilege; and run a lightweight-model (Claude Haiku 4.5) classifier to
+  results; apply least privilege; and run a lightweight-model classifier (the current page,
+  checked 2026-10-10, names Claude Haiku 5.5; the 2026-09-05 wording could not be re-checked) to
   screen tool outputs for injection before passing them to the main model, mirroring the
   input-screening pattern used for direct jailbreaks. This is the primary architectural guidance
   that maps most directly onto "structural separation between trusted instructions and untrusted
@@ -202,10 +209,11 @@ Explicitly **NOT found / could not verify**:
   Kiciman (Microsoft, 2024), *Defending Against Indirect Prompt Injection Attacks With
   Spotlighting*, arXiv:2403.14720 (https://arxiv.org/pdf/2403.14720). Mechanism: make the
   boundary between trusted and untrusted text visible to the model via (a) delimiting — wrapping
-  untrusted input in randomized text delimiters, (b) datamarking — interleaving a special marker
+  untrusted input in special delimiter tokens *[corrected 2026-10-10: not "randomized"]*, (b) datamarking — interleaving a special marker
   token throughout the untrusted text, or (c) encoding — transforming untrusted text via
-  base64/ROT13/etc. Datamarking reportedly reduces attack success rate to near 0% with minimal
-  task-utility cost. In production as part of Microsoft's Prompt Shields in Azure AI Foundry.
+  base64/ROT13/etc. The abstract reports attack success falling from >50% to <2% with minimal
+  task-utility cost (datamarking results in the paper are roughly 0-3%, up to 8% for one
+  GPT-3.5 setting). *[corrected 2026-10-10]* In production as part of Microsoft's Prompt Shields in Azure AI Foundry.
   https://www.microsoft.com/en-us/research/publication/defending-against-indirect-prompt-injection-attacks-with-spotlighting/
   https://www.microsoft.com/en-us/msrc/blog/2025/07/how-microsoft-defends-against-indirect-prompt-injection-attacks
 
@@ -219,16 +227,17 @@ Explicitly **NOT found / could not verify**:
   Commentary: https://simonwillison.net/2024/Apr/23/the-instruction-hierarchy/
 
 - **CaMeL (CApabilities for MachinE Learning) / dual-LLM + control-data flow separation** —
-  Google DeepMind, 2025, *Defeating Prompt Injections by Design*, arXiv:2503.18813
+  Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025, *Defeating Prompt Injections by Design*, arXiv:2503.18813
   (https://arxiv.org/pdf/2503.18813). Mechanism: a **privileged LLM** converts the trusted user
   query into a plan expressed in a restricted Python-like language; a **quarantined LLM**
   processes untrusted data but has no tool access; a custom interpreter tracks data provenance
   and enforces capability/security policies before every tool call, applying classic
   software-security techniques (capability tracking, control-flow integrity, taint tracking) to
-  agent orchestration rather than relying on the model to police itself. Reported to "effectively
-  solve" the AgentDojo benchmark, reducing successful attacks to zero for some models (e.g.
-  GPT-4o) even without highly specific security policies, and to stop roughly two-thirds of
-  attacks overall depending on configuration. Origin credited back to Simon Willison's March 2023
+  agent orchestration rather than relying on the model to police itself. Reports completing 77% of AgentDojo tasks
+  with provable security (v2; 67% in v1) versus 84% undefended, while reducing successful attacks
+  to near zero (zero-attack examples include GPT-4o Mini, Claude 3.5 Sonnet and Gemini 2.5 Pro).
+  *[corrected 2026-10-10: an earlier version misread the 67% utility figure as "stops two-thirds
+  of attacks".]* Origin credited back to Simon Willison's April 2023
   **dual-LLM pattern** proposal (privileged LLM holds tools but never reads untrusted content
   directly; quarantined LLM reads untrusted content but can't act; results pass as opaque
   symbolic variables the privileged LLM can route but not dereference).
@@ -244,20 +253,19 @@ Explicitly **NOT found / could not verify**:
 - **Provenance / source-tagging of untrusted content** — an active 2026 research thread distinct
   from spotlighting: tag tool outputs/memory entries/arguments with their provenance and use that
   metadata for runtime enforcement rather than only prompt-level framing.
-  - *Toward Secure LLM Agents: Threat Surfaces, Attacks, Defenses, and Evaluation* (Jan 2026),
+  - *Toward Secure LLM Agents: Threat Surfaces, Attacks, Defenses, and Evaluation* (June 2026),
     arXiv:2606.10749 — taxonomizes untrusted content by provenance/runtime role (web content,
     retrieved content, tool outputs, files/code, memory/scratchpads).
   - *From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM
     Agents* (June 2026), arXiv:2606.04990 — argues tool-use provenance should distinguish
     trusted/untrusted sources and prevent untrusted content from crossing into privileged
     execution channels; discusses semantic taint tracking (e.g. "NeuroTaint").
-  - *Agent-Sentry: Bounding LLM Agents via Execution Provenance* (May 2026), arXiv:2603.22868 —
+  - *Agent-Sentry: Bounding LLM Agents via Execution Provenance* (v1 March 2026, v2 May 2026), arXiv:2603.22868 —
     tags tool arguments with provenance metadata + execution history; a structural classifier
     labels calls Allow/Block/Ambiguous; a provenance-aware allowlist permits known-trusted
     argument values while untrusted-sourced values get extra verification.
-  - *From Untrusted Input to Trusted Memory* (June 2026), arXiv:2606.04329 — write-path
-    provenance tracking for agent memory, enabling source-aware retrieval that demotes/quarantines
-    entries originating from untrusted sources.
+  - *From Untrusted Input to Trusted Memory* (June 2026), arXiv:2606.04329 — a memory-poisoning
+    attack study; it proposes write-path provenance tracking only as future work. *[corrected 2026-10-10]*
   These are research prototypes, not (as far as I could verify) shipped in Claude Code, Gemini
   CLI, or Copilot Agent — flagged as such.
 
@@ -278,7 +286,7 @@ Explicitly **NOT found / could not verify**:
 
 - **Runtime output/tool-result screening with a lightweight classifier model** — Anthropic's own
   current guidance (see "What changed" section above): screen tool outputs with a small model
-  (Claude Haiku 4.5) constrained to structured output, flag `injection_suspected`, and substitute
+  (Claude Haiku 5.5 on the current page) constrained to structured output, flag `injection_suspected`, and substitute
   a stripped/error result if an injection is detected, before the raw content ever reaches the
   main agent context. This is architecturally similar to Claude Code's shipped "auto mode"
   classifier that separately reviews actions before they execute.
@@ -287,10 +295,8 @@ Explicitly **NOT found / could not verify**:
 - **Fine-tuned/aligned base models against injection** — Meta's **SecAlign**
   (arXiv:2410.05451, preference-optimization-based defense) and follow-on **Meta SecAlign**
   (2025, "a secure foundation LLM against prompt injection attacks") train robustness directly
-  into the model. Reported as one of the stronger published defenses but still misses roughly
-  1-in-10 optimization-based (adaptive) attacks per aggregated search summary — **treat that
-  specific failure rate as unverified**, sourced only from a search-engine summary, not a fetched
-  primary text. Related: **PromptArmor** (arXiv:2507.15219) uses an off-the-shelf LLM as a
+  into the model. SecAlign reports attack success under 10% (an upper bound) against
+  optimization-based attacks; Meta SecAlign is arXiv:2507.02735. *[corrected 2026-10-10]* Related: **PromptArmor** (arXiv:2507.15219) uses an off-the-shelf LLM as a
   pre-filter to detect/strip injected instructions from input before the agent processes it;
   **DefensiveTokens** (arXiv:2507.07974) adds a small number of trained defensive tokens rather
   than fine-tuning the whole model.
@@ -303,17 +309,16 @@ Explicitly **NOT found / could not verify**:
   on LLM agents across four scenario domains (workspace, Slack, travel, banking): 97 realistic
   user tasks, 629 security test cases; longer, more realistic multi-tool trajectories than
   InjecAgent. Used as the primary benchmark CaMeL is evaluated against.
-  https://www.researchgate.net/publication/397198170_AgentDojo_A_Dynamic_Environment_to_Evaluate_Prompt_Injection_Attacks_and_Defenses_for_LLM_Agents
+  Debenedetti et al., arXiv:2406.13352 (https://arxiv.org/abs/2406.13352).
 
-- **InjecAgent** — single-step benchmark (average trajectory length exactly 1) covering direct-
-  harm and data-stealing injection scenarios; average token length ~1,033 (max 1,711). Simpler/
-  narrower than AgentDojo. (Source: aggregated search summary comparing the two benchmarks —
-  no primary InjecAgent paper URL was directly fetched in this sweep; treat exact stats as
-  secondary-sourced.)
+- **InjecAgent** — single-step benchmark (average trajectory length 1) covering direct-
+  harm and data-stealing injection scenarios. Simpler/narrower than AgentDojo. *[corrected
+  2026-10-10: token-length statistics given earlier could not be found in any source and were removed.]*
 
 - **Tensor Trust** — Toyer et al., *Tensor Trust: Interpretable Prompt Injection Attacks from an
   Online Game*, arXiv:2311.01011 (ICLR 2024). A crowdsourced dataset from an online game: 126,000+
-  prompt injection attacks and 46,000+ prompt-based "defenses," covering **prompt extraction**
+  prompt injection attacks and 46,000+ prompt-based "defenses" in the arXiv version (the ICLR 2024
+  version reports 563k attacks / 118k defenses), covering **prompt extraction**
   (get the model to reveal enough of its instructions/access code to guess a secret) and **prompt
   hijacking** (override the defense outright to force a target response, without ever learning
   the secret). Shown to generalize to deployed, non-game LLM applications.
@@ -328,9 +333,8 @@ Explicitly **NOT found / could not verify**:
 ## Surveys
 
 - **arXiv:2510.06445**, *A Survey on Agentic Security: Applications, Threats and Defenses* —
-  confirmed to exist and to be a broad survey covering applications, threats, defenses, and
-  benchmarks/testbeds for agentic AI security as a whole (prompt injection is one part of a wider
-  threat taxonomy). https://arxiv.org/pdf/2510.06445 . I was not able to fetch/read the full
+  surveys LLM agents in cybersecurity (applications, threats, defenses; 260+ papers). *[corrected
+  2026-10-10: its abstract does not mention benchmarks.]* https://arxiv.org/pdf/2510.06445 . I was not able to fetch/read the full
   paper text in this sweep (only a search-summary abstraction) — **treat the "conclusions" as
   unverified beyond "it exists and covers this scope."**
 
@@ -339,7 +343,8 @@ Explicitly **NOT found / could not verify**:
   **operational safety failures during benign use** (environment breakage, fabricated success
   reports), not specifically an adversarial-prompt-injection survey. Methodology: screened 68,816
   papers across 22 venues, curated 185 safety-relevant studies, and mined 16,586 GitHub issues
-  from widely-deployed LLM coding tools, manually confirming 547 genuine safety failures.
+  from widely-deployed LLM coding tools, manually confirming 547 genuine safety failures. Authors: Al Hasan & Biswas (2026). Key finding:
+over 65% of incidents arise during routine bug-fix and setup/configuration work in benign use.
   https://arxiv.org/abs/2605.30777 — **Flag: the task brief describes this as a security-relevant
   survey to check; I confirmed the paper exists at that exact ID, but its scope is broader/
   different (operational-safety, not injection-specific) than the "instruction hierarchy conclusion"
@@ -354,13 +359,9 @@ Explicitly **NOT found / could not verify**:
   self-assigned 9.4 CVSS on the Claude Code variant — this is a disclosure-process gap the CSA
   authors explicitly call out, and it means there is no vendor-authoritative postmortem to cite
   for that specific incident, only the CSA note and secondary press coverage.
-- Version numbers for "primary remediations" of the April 2026 finding (`claude-code-action`
-  v1.0.94, `@anthropic-ai/claude-code` v1.0.93+) come from an aggregated web-search summary, not
-  a fetched changelog/advisory — could not independently confirm these exact version numbers map
-  to specific fixed behaviors (e.g., PR titles no longer inserted into the system prompt).
-- CVE-2025-59536 and the claim that Claude Code 2.1.128 "blocked access to sensitive /proc files"
-  is sourced only from secondary blog aggregation (pluto.security, gecko.security) — not fetched
-  from a primary NVD/GitHub advisory in this sweep.
+- No source identifies a specific version as the remediation of the April 2026 finding (per the
+  fact-check, SecurityWeek reports Anthropic's response was to disallow the `ps` tool).
+  *[corrected 2026-10-10; see "What changed".]*
 - Anthropic's Trajectory-Labs-commissioned auto-mode evaluation (0/720 successful attacks) is a
   vendor-commissioned study on a vendor-selected held-out scenario set; it is not evidence that
   the CI/CD-harness class of vulnerabilities in CSA note #2 (validator bypasses, allowlist
@@ -375,15 +376,11 @@ Explicitly **NOT found / could not verify**:
   Review specifically") — the general platform-level `tool_result`/JSON-encoding guidance exists
   (verified, see above) but I did not verify it has been retrofitted into the Claude Code Security
   Review GitHub Action's own prompt-construction code specifically.
-- Exact numeric claims about defense robustness (e.g. "SecAlign misses ~1 in 10 optimization-based
-  attacks," "ReasAlign cuts attack success to 3.6%," "adaptive attacks bypass >90% of published
-  defenses") come only from search-engine summaries of arXiv papers, not from fetching and reading
-  the papers directly — treat these specific numbers as **unverified pending direct paper review**,
-  though the general pattern (published static defenses are frequently broken by adaptive
-  attackers) is corroborated by multiple independent sources (arXiv:2503.00061 explicitly, plus
-  general commentary in Willison's design-patterns post).
-- InjecAgent's exact statistics (trajectory length, token counts) and WAInjectBench/AgentDyn
-  content were not verified against primary papers, only aggregated search summaries.
+- *[corrected 2026-10-10]* Numeric robustness claims, now checked against the papers: ReasAlign
+  reports 3.6% attack success (arXiv:2601.10173); arXiv:2510.09023 bypassed 12 published defenses,
+  most at >90% attack success (the source of the ">90%" figure; it does not mean 90% of defenses
+  fail); arXiv:2503.00061 bypassed all 8 defenses it evaluated (ASR >50% each).
+- WAInjectBench/AgentDyn content was not reviewed in depth.
 
 ---
 
@@ -444,7 +441,7 @@ Defense technique sources:
 - https://arxiv.org/pdf/2605.01462 (LocalAlign)
 
 Benchmarks:
-- https://www.researchgate.net/publication/397198170_AgentDojo_A_Dynamic_Environment_to_Evaluate_Prompt_Injection_Attacks_and_Defenses_for_LLM_Agents
+- https://arxiv.org/abs/2406.13352 (AgentDojo)
 - https://arxiv.org/abs/2311.01011 (Tensor Trust)
 - https://arxiv.org/pdf/2510.01354 (WAInjectBench)
 - https://arxiv.org/html/2602.03117v1 (AgentDyn)

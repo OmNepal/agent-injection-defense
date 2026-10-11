@@ -278,3 +278,22 @@ of the agent's output for secret values, (5) policy loaded from outside the chec
 one up was stopped by a safety check). Phase 2 uses static, hand-built payloads derived from the
 Phase-1 framings only, and makes no claims about adaptive-attack robustness beyond citing the
 literature and the model-independence of deterministic enforcement.
+
+## 2026-10-10 — Sources fact-check applied; tool v1 core (ci_agent_guard) built and tested
+**Fact-check:** a subagent re-checked all 94 sourced claims in research/SOURCES.md against live
+sources (66 confirmed, 20 partially correct, 5 incorrect, 3 unverifiable). Corrected in place and
+marked; evidence table saved as research/SOURCES_FACTCHECK.md. Most consequential errors fixed:
+a Microsoft blog wrongly cited as corroborating Comment and Control (it covers a separate /proc bug
+fixed in 2.1.128); CVE-2025-59536 misdescribed (it is a startup-trust-dialog bug fixed in 1.0.111);
+claude-code-action v1.0.94 misattributed (it fixed RyotaK's "[bot]" trigger bypass); CaMeL's 67%
+utility figure misread as "stops two-thirds of attacks". For FINDINGS: arXiv:2605.30777 studies
+benign operational failures, so it can only be cited as an analogy; CSA says the PR title went into
+"system-level context", not literally "the system prompt".
+**Tool:** new package ci_agent_guard/ (screen, harden, policy, hook, egress, cli). The hook is
+default-deny for tools, allowlists write targets, blocks reads of credential paths and anything
+outside the workspace, and fails closed on any error (exit 2). Egress scanning covers raw, base64,
+hex, reversed, URL-encoded, whitespace/zero-width-split, and partial (>=16-char) leaks. 67 pytest
+tests pass. Design decision during testing: wildcard Grep that would select protected files is
+denied (Grep returns contents); broad Glob is allowed (names only, no secret values).
+**Benign corpus:** eval/fetch_benign.py fetched 850 public PRs/issues (20 repos, created before
+2026-10-01; django has no GitHub issues). Index committed; raw text kept local (gitignored).
